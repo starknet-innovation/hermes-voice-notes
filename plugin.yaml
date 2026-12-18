@@ -1,0 +1,6 @@
+name: hermes-voice-notes
+version: "1.0.0"
+description: "A transcribed voice note reaches the model as its words and a short mark, without the audio file's path."
+author: Starknet Foundation
+requires_hermes: ">=0.23.1"
+kind: standalone
