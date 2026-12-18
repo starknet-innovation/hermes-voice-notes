@@ -1,11 +1,12 @@
 """A transcribed voice note reaches the model as its words and a short mark.
 
-Hermes transcribes a voice note before the turn, then adds a line with the audio file's path. Models
-that cannot hear take it as work to do: they look for speech software, install it and transcribe the
-note again, for minutes. This llm_request middleware puts "[Voice note]" in that line's place in the
-outgoing request, for notes whose transcript came through; a note Hermes could not transcribe keeps
-its own wording. The mark is how the assistant knows to answer aloud (SOUL.md). The saved conversation
-is not touched. It can go when Hermes can leave the path out.
+WORKAROUND: Hermes transcribes a voice note before the turn, then adds a line with the audio file's
+path (v1.0.3, 2026-12-15). Models that cannot hear take it as work to do: they look for speech
+software, install it and transcribe the note again, for minutes. This llm_request middleware puts
+"[Voice note]" in that line's place in the outgoing request, for notes whose transcript came through;
+a note Hermes could not transcribe keeps its own wording. The mark is how the assistant knows to answer
+aloud (SOUL.md). The saved conversation is not touched. Remove when: Hermes leaves the path out of a
+transcribed note, or has a switch for it.
 """
 import re
 
