@@ -10,7 +10,8 @@ transcribed note, or has a switch for it.
 """
 import re
 
-# transcript_note() in Hermes's gateway/run_inbound_transcription.py: "TRANSCRIPT"\n[User sent audio: PATH]
+# audio_marker() in Hermes's gateway/run_inbound_media.py (transcript_note() calls it):
+# "TRANSCRIPT"\n[User sent audio: PATH], or "unavailable in this sandbox" where the path would be.
 NOTE = re.compile(r'(?<=")\n\[User sent audio: [^\]\n]*\](?=\n|$)')
 MARK = '\n[Voice note]'
 

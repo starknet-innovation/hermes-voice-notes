@@ -43,6 +43,12 @@ class Rule(unittest.TestCase):
         self.assertEqual((out[0]['content'], out[1]['content']), ('"What day is it?"\n[Voice note]', note))
         self.assertIsNone(self.voice.rewrite(request={'messages': [{'role': 'user', 'content': '[User sent audio: /a.ogg]'}]}))
 
+    def test_a_note_whose_file_the_sandbox_cannot_reach_is_marked_too(self):
+        # Hermes's wording for a transcribed note when the assistant's sandbox does not hold the audio file.
+        note = '"What day is it?"\n[User sent audio: unavailable in this sandbox]'
+        out = self.voice.rewrite(request={'messages': [{'role': 'user', 'content': note}]})['request']['messages']
+        self.assertEqual(out[0]['content'], '"What day is it?"\n[Voice note]')
+
 
 if __name__ == '__main__':
     unittest.main()
